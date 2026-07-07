@@ -29,7 +29,10 @@ from pydantic import BaseModel, ConfigDict, Field
 # "openai-agents" marks trajectories recorded through the OpenAI Agents SDK adapter: messages are
 # stored as Responses-API input items (function_call / function_call_output, linked by call_id),
 # and the policy wraps the caller's Model object.
-Provider = Literal["anthropic", "openai", "synthetic", "langchain", "openai-agents"]
+# "crewai" marks trajectories recorded through the CrewAI adapter: messages are the executor-level
+# native-tool-calling wire format (OpenAI-shaped, tool messages carry "name"; cache_breakpoint
+# markers stripped — RESEARCH phase_7), and the policy wraps the caller's BaseLLM object.
+Provider = Literal["anthropic", "openai", "synthetic", "langchain", "openai-agents", "crewai"]
 
 
 def _canonical_digest(payload: Any) -> str:

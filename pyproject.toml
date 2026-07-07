@@ -43,6 +43,10 @@ langgraph = [
 openai-agents = [
     "openai-agents>=0.17,<0.18",
 ]
+crewai = [
+    # Pinned to one minor: the adapter imports internal utilities (RESEARCH/phase_7_crewai.md s8).
+    "crewai>=1.15,<1.16",
+]
 dev = [
     "pytest>=8.2",
     "pytest-asyncio>=0.23",
@@ -54,6 +58,7 @@ dev = [
     "langgraph>=1.2,<2.0",
     "langchain-core>=1.4,<2.0",
     "openai-agents>=0.17,<0.18",
+    "crewai>=1.15,<1.16",
 ]
 
 [project.urls]

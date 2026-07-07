@@ -79,7 +79,7 @@ class DoPolicy(_Base):
     kind: Literal["do_policy"] = "do_policy"
     new_model: str
     new_provider: (
-        Literal["anthropic", "openai", "synthetic", "langchain", "openai-agents"] | None
+        Literal["anthropic", "openai", "synthetic", "langchain", "openai-agents", "crewai"] | None
     ) = None
     new_sampling: dict[str, Any] | None = None
 

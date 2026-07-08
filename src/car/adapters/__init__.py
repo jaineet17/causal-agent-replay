@@ -9,5 +9,7 @@ Available:
   - ``car.adapters.langgraph`` — LangChain ``create_agent`` / LangGraph
     (``causal-agent-replay[langgraph]``);
   - ``car.adapters.openai_agents`` — the OpenAI Agents SDK
-    (``causal-agent-replay[openai-agents]``).
+    (``causal-agent-replay[openai-agents]``);
+  - ``car.adapters.crewai`` — CrewAI crews/agents, native tool-calling mode
+    (``causal-agent-replay[crewai]``).
 """

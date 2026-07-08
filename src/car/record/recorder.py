@@ -306,6 +306,18 @@ class LangChainProjectionCodec(OpenAICodec):
         }
 
 
+class CrewAICodec(LangChainProjectionCodec):
+    """OpenAI codec variant for CrewAI-adapter trajectories (RESEARCH phase_7).
+
+    CrewAI's native-tool-calling executor accumulates history in exactly the LangChain
+    projection shape: assistant messages carry ``tool_calls`` (arguments as a JSON string) and
+    tool messages are ``{"role", "tool_call_id", "name", "content"}`` — so every method is
+    inherited unchanged. The recorded messages are the executor-level request with the
+    model-invisible ``cache_breakpoint`` markers stripped by the recorder. Lives in core (pure
+    dict shaping) so ``codec_for("crewai")`` works without the optional crewai extra.
+    """
+
+
 class OpenAIAgentsCodec:
     """Responses-API item serialization for the OpenAI Agents SDK adapter.
 
@@ -536,6 +548,8 @@ def codec_for(provider: Provider) -> MessageCodec:
         return LangChainProjectionCodec()
     if provider == "openai-agents":
         return OpenAIAgentsCodec()
+    if provider == "crewai":
+        return CrewAICodec()
     if provider == "synthetic":
         return SyntheticCodec()
     raise ReplayError(f"no codec for provider {provider!r}")
@@ -558,6 +572,11 @@ def policy_for(provider: Provider, model: str) -> Policy:
         raise ReplayError(
             "an 'openai-agents' trajectory replays against the caller's Model object — construct "
             "car.adapters.openai_agents.OpenAIAgentsPolicy(your_model, tools=...) and pass it in"
+        )
+    if provider == "crewai":
+        raise ReplayError(
+            "a 'crewai' trajectory replays against the caller's BaseLLM object — construct "
+            "car.adapters.crewai.CrewAIPolicy(your_llm, tools=...) and pass it explicitly"
         )
     raise ReplayError(
         f"cannot reconstruct a {provider!r} policy outside its fixture "

@@ -78,17 +78,19 @@ Phases 0–4 are complete and validated against synthetic SCMs with known ground
 - **Phase 3 — causal attribution (contrastive + budget-bounded Monte-Carlo Shapley).** ✅
 - **Phase 4 — interactive visualization + technical writeup.** ✅
 - **Phase 5 — framework adapters: LangGraph/LangChain + OpenAI Agents SDK.** ✅
+- **Phase 7 — CrewAI adapter.** ✅
 
-Record *your* agent and attribute its failures — same one-line wrap on either framework:
+Record *your* agent and attribute its failures — same one-line wrap on any of the frameworks:
 
 | framework | extra | wrap |
 |---|---|---|
 | LangGraph / LangChain 1.x | `causal-agent-replay[langgraph]` | `create_agent(..., middleware=[LangGraphRecorder()])` |
 | OpenAI Agents SDK | `causal-agent-replay[openai-agents]` | `Agent(..., model=OpenAIAgentsRecorder(model))` |
+| CrewAI 1.15.x | `causal-agent-replay[crewai]` | `Agent(..., llm=CrewAIRecorder(llm))` |
 
-Both produce a CAR `Trajectory` held to the same `verify_reconstruction` faithfulness invariant
-as the native recorder; counterfactual replay and attribution then run through the unchanged
-core, re-executing *your* tools live on the branches.
+All three produce a CAR `Trajectory` held to the same `verify_reconstruction` faithfulness
+invariant as the native recorder; counterfactual replay and attribution then run through the
+unchanged core, re-executing *your* tools live on the branches.
 
 ### Example: LangGraph / LangChain 1.x
 
@@ -113,9 +115,11 @@ print(result.causal_locus)
 ```
 
 The OpenAI Agents SDK adapter is identical in shape (`OpenAIAgentsRecorder(model)` as the agent's
-`model`, then `OpenAIAgentsPolicy` / `OpenAIAgentsToolEnvironment`). Scope for both (v1, refused
-loudly rather than mis-recorded): single-agent tool loops, one tool call per turn, string-returning
-tools. See `RESEARCH/phase_5_adapters.md` for the faithfulness analysis.
+`model`, then `OpenAIAgentsPolicy` / `OpenAIAgentsToolEnvironment`), and so is the CrewAI adapter
+(`CrewAIRecorder(llm)` as the agent's `llm`, then `CrewAIPolicy` / `CrewAIToolEnvironment`; native
+tool-calling mode — the 1.15 default). Scope for all three (v1, refused loudly rather than
+mis-recorded): single-agent tool loops, one tool call per turn, string-returning tools. See
+`RESEARCH/phase_5_adapters.md` and `RESEARCH/phase_7_crewai.md` for the faithfulness analyses.
 
 ## Why this is honest about hard things
 

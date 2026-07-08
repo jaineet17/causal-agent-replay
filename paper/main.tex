@@ -253,7 +253,12 @@ on only $22/121$ instances here. At $K\le 8$ with a noisy $3$B surrogate, per-st
 rarely reach significance, so the CI-gated rule abstains on $82\%$ of instances and the
 point-estimate rules carry the result. This is the $K$-versus-confidence tradeoff made concrete:
 CI-gated attribution needs either more rollouts or a lower-variance surrogate to fire on real,
-noisy traces. It also delimits the trust boundary of this paper: the CI-gated locus is validated
+noisy traces. An offline re-analysis of the same rollouts sharpens the diagnosis: $76\%$ of
+annotated mistake steps are rescued in \emph{none} of their $K\le 8$ resamples (median label-step
+rescue rate $0$, mean $0.07$), so no rollout budget alone can make a calibrated gate fire on most
+instances---expected true-locus detection stays below ${\sim}30\%$ even at $K{=}64$. The
+abstention is surrogate-bounded, not merely $K$-bounded: the effective lever is a stronger
+surrogate, not more compute at $3$B. It also delimits the trust boundary of this paper: the CI-gated locus is validated
 where the surrogate \emph{is} the ground-truth policy (Section~\ref{sec:eval}); on
 \textsc{Who\&When} it is a surrogate-bounded application, and the point-estimate rules are what we
 report.

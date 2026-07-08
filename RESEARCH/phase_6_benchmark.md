@@ -130,3 +130,45 @@ as a surrogate-bounded application.
 not directional bias. (2) human "decisive error step" ≠ counterfactual locus (MP-Bench) — hence the
 ±1/±3 tolerance curves alongside exact match. (3) GT-grounded env simulation and a w/-GT judge are
 disclosed design choices that make the w/-GT setting tractable; the w/o-GT setting was not run.
+
+---
+
+## Addendum: can a better gate fix the abstention offline? (NEGATIVE) — 2026-07-07
+
+**Hypothesis tested** (`scripts/whowhen_gate_ab.py`, zero new compute): the CI gate's 82%
+abstention was partly the *test*, not just K — "CI excludes 0" tests the wrong null, since
+run-forward stochasticity rescues even non-causal steps at a background rate (pooled over all
+758 agent steps: **p0 = 0.0514**; excluding ground-truth label steps: **p0 = 0.0495**).
+
+**Result: the fix does not survive honest null decontamination.** An exact one-sided binomial
+gate at α=0.05 against the label-excluded null fires **23/121** — indistinguishable from the
+shipped CLT gate's 22/121 (selective step-exact 21.7% vs 22.7%). An apparent 2× improvement
+(47/121, +5pp selective) existed only under an argmax-excluded null (p0 = 0.0309) that
+adversarial verification killed before publication: excluding each instance's argmax removes the
+*maximum order statistic*, not the true locus (label steps rescue at 6.1%, argmax steps at
+16.4%), and a signal-free simulation reproduces p0 ≈ 0.031 from selection bias alone. The
+surviving 47/121 rule is honestly an α≈0.056 "≥2 rescues in 8" rule whose **empirical per-step
+false-fire rate on non-label steps is 9.4%** vs the nominal 5.6% (instance-level overdispersion,
+χ²/df ≈ 4.5) — pooled binomial nulls are anti-conservative on this data. On every gate's fired
+subset, argmax with matched (latest-max) tie-breaking meets or beats the gate's step accuracy:
+**gates buy calibrated abstention, never better localization.**
+
+**The load-bearing finding — the abstention is surrogate-bounded, not K-bounded.** The
+*unconditional* label-step effect distribution (n=120): **76% (91/120) of annotated mistake
+steps are rescued in ZERO of their K≤8 resamples**; mean rescue rate 0.071, median 0.00.
+Expected true-locus detection of a calibrated gate, averaged over that distribution (p0 held at
+its K≤8 estimate; plug-in / Jeffreys-smoothed bracket):
+
+| K | 8 | 16 | 32 | 64 | 128 |
+|---|---|---|---|---|---|
+| detection | 9–11% | 16–22% | 17–23% | 21–28% | 23–28% |
+
+So a K=64 re-run (~8× compute, ≈4 days) buys at most ~28% fire-on-true-locus — **the K-raise
+follow-up is rejected**. The only lever that moves the effect size itself is a stronger/
+lower-variance surrogate (with the standing MP-Bench dual reading: a zero-rescue label step may
+also mean the annotation is not the counterfactual locus).
+
+**Method note:** all of this is exploratory, post hoc analysis on the 121 evaluation instances
+(gates AND nulls selected on the data they score). The earlier draft's headline ("empirical-null
+gate doubles the fire rate at the same α") was refuted in adversarial verification — recorded
+here as a worked example of why the project verifies before publishing.

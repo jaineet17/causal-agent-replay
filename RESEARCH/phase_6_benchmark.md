@@ -172,3 +172,31 @@ also mean the annotation is not the counterfactual locus).
 (gates AND nulls selected on the data they score). The earlier draft's headline ("empirical-null
 gate doubles the fire rate at the same α") was refuted in adversarial verification — recorded
 here as a worked example of why the project verifies before publishing.
+
+---
+
+## Pre-registered protocol: stronger-surrogate pilot — 2026-07-08 (written BEFORE any results)
+
+Since the abstention is surrogate-bounded, the only remaining lever is the surrogate itself.
+Candidates (free, local, fit 18 GB): **llama3.1:8b** and **qwen2.5:7b** (deepseek-r1 excluded:
+`<think>` output would corrupt the extract-then-compare judge; mistral/llama3 excluded: older
+generation than the incumbent).
+
+**Pilot:** the same first 8 AG instances for both candidates, identical config to the 3B
+baseline (K≤8, horizon 5, max_tokens 250), per-instance cap 45 min (8B ≈ 2× slower).
+
+**Primary decision metric (chosen because of the addendum above):** label-step rescue ability —
+the fraction of label steps with ≥1 rescue, and the mean label-step rescue rate, versus the 3B
+baseline on the SAME instances. Secondary gates: sanity floor ≥ 7/8 (factual still judged
+failing), and projected full-run time at K=16 ≤ ~48 h.
+
+**Decision rule, fixed now:** run the full experiment with whichever candidate has higher
+label-step rescue ability, IF it beats the 3B baseline on that metric and passes both secondary
+gates. **Abort criterion: if NEITHER candidate improves label-step rescue over the 3B on these
+8 instances, the full run is cancelled and the negative is recorded** — no post hoc metric
+substitution. (n=8 is small; the pilot detects only large effects, which is exactly what a
+useful surrogate upgrade must produce given 76% zeros at 3B.)
+
+**Full run, if GO:** winner at **K=16** (power analysis: detection roughly doubles from K=8 at
+fixed p1; the surrogate upgrade must move p1 itself), horizon 5, results to a separate JSONL,
+resumable + hourly stall-monitor as before.
